@@ -1,0 +1,140 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    /* Tipografi — başlıklar zarif serif (Cormorant), gövde Jost */
+    --font-sans: 'Jost', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+    --font-display: 'Cormorant Garamond', 'Tenor Sans', ui-serif, Georgia, serif;
+
+    /* Marka — koyu orman yeşili / lacivert */
+    --color-forest-50:  #f1f6f3;
+    --color-forest-100: #dce9e2;
+    --color-forest-200: #bbd4c7;
+    --color-forest-300: #8fb8a4;
+    --color-forest-400: #5e937b;
+    --color-forest-500: #3f775f;
+    --color-forest-600: #2f5e4b;
+    --color-forest-700: #284c3e;
+    --color-forest-800: #213d33;
+    --color-forest-900: #16312b;
+    --color-forest-950: #0c1d19;
+
+    /* Aksan — altın / şampanya */
+    --color-gold-50:  #fbf8f1;
+    --color-gold-100: #f5edd9;
+    --color-gold-200: #ead7af;
+    --color-gold-300: #ddbe83;
+    --color-gold-400: #cfaa64;
+    --color-gold-500: #c2a36b;
+    --color-gold-600: #a8854f;
+    --color-gold-700: #876a40;
+    --color-gold-800: #6e5637;
+    --color-gold-900: #5b4830;
+
+    /* Krem — nötr arkaplan */
+    --color-cream-50:  #fdfbf6;
+    --color-cream-100: #faf6ec;
+    --color-cream-200: #f3ecda;
+    --color-cream-300: #e9dec5;
+
+    --radius-4xl: 2rem;
+    --radius-5xl: 2.75rem;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        @apply bg-cream-50 text-forest-800/90 antialiased;
+        font-feature-settings: 'ss01';
+    }
+    h1, h2, h3, h4, h5 {
+        @apply font-display text-forest-900;
+        font-weight: 600;
+        text-wrap: balance;
+    }
+    ::selection {
+        @apply bg-gold-500 text-forest-900;
+    }
+}
+
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-medium uppercase tracking-[0.12em]
+           transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+}
+
+@layer components {
+    .btn-primary {
+        @apply btn bg-gold-500 text-forest-900 shadow-lg shadow-gold-500/20
+               hover:bg-gold-400 hover:-translate-y-0.5 focus-visible:ring-gold-500;
+    }
+    .btn-dark {
+        @apply btn bg-forest-900 text-cream-50 shadow-lg shadow-forest-900/20
+               hover:bg-forest-800 hover:-translate-y-0.5 focus-visible:ring-forest-700;
+    }
+    .btn-ghost {
+        @apply btn bg-transparent text-forest-800 ring-1 ring-forest-200 hover:bg-forest-50 hover:ring-forest-300;
+    }
+    .btn-outline-gold {
+        @apply btn bg-transparent text-gold-600 ring-1 ring-gold-400 hover:bg-gold-50;
+    }
+    .btn-outline-light {
+        @apply btn bg-white/5 text-white ring-1 ring-white/40 backdrop-blur hover:bg-white/15;
+    }
+    .container-x {
+        @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+    }
+    .eyebrow {
+        @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-gold-600;
+    }
+    .eyebrow-light {
+        @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-gold-300;
+    }
+    .rule {
+        @apply h-px w-12 bg-gold-400;
+    }
+    .card {
+        @apply rounded-3xl bg-white ring-1 ring-forest-100/70 shadow-sm transition-all duration-500;
+    }
+    .card-hover {
+        @apply hover:-translate-y-1 hover:shadow-2xl hover:shadow-forest-900/10 hover:ring-gold-200;
+    }
+    .field {
+        @apply w-full rounded-xl border-0 bg-white/90 px-4 py-3 text-forest-900 shadow-sm ring-1 ring-forest-200
+               placeholder:text-forest-400 focus:ring-2 focus:ring-gold-500 focus:outline-none;
+    }
+    .prose-hotel {
+        @apply max-w-none leading-relaxed text-forest-700
+               [&_h2]:font-display [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:text-3xl [&_h2]:font-semibold [&_h2]:text-forest-900
+               [&_h3]:font-display [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-2xl [&_h3]:font-semibold [&_h3]:text-forest-900
+               [&_p]:mb-5 [&_ul]:mb-5 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mb-2
+               [&_a]:font-medium [&_a]:text-gold-600 [&_a]:underline;
+    }
+}
+
+@layer utilities {
+    .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1);
+    }
+    .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+    }
+    .animate-float {
+        animation: vivre-float 7s ease-in-out infinite;
+    }
+    @keyframes vivre-float {
+        0%, 100% { transform: translateY(0); }
+        50%      { transform: translateY(-12px); }
+    }
+    .text-shadow-hero {
+        text-shadow: 0 2px 30px rgba(12, 29, 25, 0.45);
+    }
+}
